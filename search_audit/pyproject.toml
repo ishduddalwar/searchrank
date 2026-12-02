@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "search_audit"
+version = "0.1.0"
+description = "Distributed PySpark search sessionizer and Catalyst audit package."
+requires-python = ">=3.10"
+dependencies = [
+    "pyspark>=3.5.0",
+    "pandas>=2.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["search_audit*"]
