@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+data/
+private_notes/
+*.memmap
+*.mmap
+*.h5
+*.hdf5
+*.egg-info/
+build/
+dist/
+*.whl
+!search_audit/dist/*.whl
