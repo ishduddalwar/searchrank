@@ -18,7 +18,6 @@ searchrank/
 ├── .gitignore
 ├── run_all.py
 ├── benchmark.py
-├── demo.ipynb
 ├── data/                         # Generated synthetic logs, memmap, HDF5 (git-ignored)
 ├── results/                      # Committed outputs: plots, plans, benchmarks, summaries
 │   ├── benchmark.txt

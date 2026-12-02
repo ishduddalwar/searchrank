@@ -17,10 +17,10 @@
     "mean_ndcg_10": 0.8705,
     "numpy_vs_guvectorize_max_diff": 8.881784197001252e-16,
     "layout_timing_s": {
-      "c_row_sum_s": 0.0025,
-      "f_row_sum_s": 0.0015,
-      "c_col_sum_s": 0.002,
-      "f_col_sum_s": 0.002
+      "c_row_sum_s": 0.0151,
+      "f_row_sum_s": 0.0094,
+      "c_col_sum_s": 0.0058,
+      "f_col_sum_s": 0.0049
     }
   },
   "unit4": {
@@ -29,8 +29,8 @@
     "em_norm_mae": 0.0221
   },
   "unit5": {
-    "spark_window_time_s": 5.077,
-    "spark_rdd_time_s": 13.399,
+    "spark_window_time_s": 7.446,
+    "spark_rdd_time_s": 23.667,
     "spark_window_equals_rdd": true,
     "spark_equals_pandas": true,
     "spark_mismatches": 0,
