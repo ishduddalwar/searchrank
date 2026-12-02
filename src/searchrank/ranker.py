@@ -106,7 +106,10 @@ def ranknet_loss(scores, targets):
 
 def listnet_loss(scores, targets):
     """Listwise ListNet top-one probability cross-entropy loss."""
-    p_true = torch.softmax(targets, dim=0)
+    total = torch.sum(targets)
+    if total <= 0.0:
+        return None
+    p_true = targets / total
     log_p_pred = torch.log_softmax(scores, dim=0)
     return -torch.sum(p_true * log_p_pred)
 
