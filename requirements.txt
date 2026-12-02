@@ -15,3 +15,4 @@ wheel==0.48.0
 setuptools==84.2.1
 nbconvert==7.17.2
 ipykernel==7.4.0
+./search_audit/dist/search_audit-0.1.0-py3-none-any.whl

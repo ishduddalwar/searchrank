@@ -66,7 +66,6 @@ Create the virtual environment, install pinned dependencies and the `search_audi
 ```powershell
 python -m venv .venv
 .venv\Scripts\pip.exe install -r requirements.txt
-.venv\Scripts\pip.exe install --no-deps search_audit\dist\search_audit-0.1.0-py3-none-any.whl
 
 .venv\Scripts\python.exe run_all.py
 .venv\Scripts\python.exe benchmark.py
