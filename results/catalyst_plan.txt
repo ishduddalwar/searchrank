@@ -1,0 +1,92 @@
+== Parsed Logical Plan ==
+'Join UsingJoin(LeftOuter, [doc_id, query])
+:- Project [query#84, user_id#82, ts#83, query_len#85, n_results#86, position#87, doc_id#104, clicked#89, add_to_cart#90, session_num#109L, session_id#111, query_id#159, category#160, query_intent#161]
+:  +- Join LeftOuter, (query#84 = query#158)
+:     :- Filter (position#87 > 0)
+:     :  +- Project [user_id#82, ts#83, query#84, query_len#85, n_results#86, position#87, doc_id#104, clicked#89, add_to_cart#90, session_num#109L, session_id#111]
+:     :     +- Project [user_id#82, ts#83, query#84, query_len#85, n_results#86, position#87, doc_id#104, clicked#89, add_to_cart#90, ts_epoch#105L, is_new_session#106, session_num#109L, concat(user_id#82, _s, lpad(cast(session_num#109L as string), 4, 0)) AS session_id#111]
+:     :        +- Project [user_id#82, ts#83, query#84, query_len#85, n_results#86, position#87, doc_id#104, clicked#89, add_to_cart#90, ts_epoch#105L, is_new_session#106, session_num#109L]
+:     :           +- Project [user_id#82, ts#83, query#84, query_len#85, n_results#86, position#87, doc_id#104, clicked#89, add_to_cart#90, ts_epoch#105L, is_new_session#106, session_num#109L, session_num#109L]
+:     :              +- Window [sum(is_new_session#106) windowspecdefinition(user_id#82, ts_epoch#105L ASC NULLS FIRST, query#84 ASC NULLS FIRST, position#87 ASC NULLS FIRST, doc_id#104 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS session_num#109L], [user_id#82], [ts_epoch#105L ASC NULLS FIRST, query#84 ASC NULLS FIRST, position#87 ASC NULLS FIRST, doc_id#104 ASC NULLS FIRST]
+:     :                 +- Project [user_id#82, ts#83, query#84, query_len#85, n_results#86, position#87, doc_id#104, clicked#89, add_to_cart#90, ts_epoch#105L, is_new_session#106]
+:     :                    +- Project [user_id#82, ts#83, query#84, query_len#85, n_results#86, position#87, doc_id#104, clicked#89, add_to_cart#90, ts_epoch#105L, is_new_session#106]
+:     :                       +- Project [user_id#82, ts#83, query#84, query_len#85, n_results#86, position#87, doc_id#104, clicked#89, add_to_cart#90, ts_epoch#105L, _we0#107L, _we1#108L, CASE WHEN (isnull(_we0#107L) OR ((ts_epoch#105L - _we1#108L) > cast(1800 as bigint))) THEN 1 ELSE 0 END AS is_new_session#106]
+:     :                          +- Window [lag(ts_epoch#105L, -1, null) windowspecdefinition(user_id#82, ts_epoch#105L ASC NULLS FIRST, query#84 ASC NULLS FIRST, position#87 ASC NULLS FIRST, doc_id#104 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -1, -1)) AS _we0#107L, lag(ts_epoch#105L, -1, null) windowspecdefinition(user_id#82, ts_epoch#105L ASC NULLS FIRST, query#84 ASC NULLS FIRST, position#87 ASC NULLS FIRST, doc_id#104 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -1, -1)) AS _we1#108L], [user_id#82], [ts_epoch#105L ASC NULLS FIRST, query#84 ASC NULLS FIRST, position#87 ASC NULLS FIRST, doc_id#104 ASC NULLS FIRST]
+:     :                             +- Project [user_id#82, ts#83, query#84, query_len#85, n_results#86, position#87, doc_id#104, clicked#89, add_to_cart#90, ts_epoch#105L]
+:     :                                +- Project [user_id#82, ts#83, query#84, query_len#85, n_results#86, position#87, doc_id#104, clicked#89, add_to_cart#90, unix_timestamp(to_timestamp(ts#83, None, TimestampType, Some(Asia/Calcutta), true), yyyy-MM-dd HH:mm:ss, Some(Asia/Calcutta), true) AS ts_epoch#105L]
+:     :                                   +- Project [user_id#82, ts#83, query#84, query_len#85, n_results#86, position#87, coalesce(doc_id#88, ) AS doc_id#104, clicked#89, add_to_cart#90]
+:     :                                      +- Project [user_id#82, ts#83, query#84, query_len#85, n_results#86, position#87, doc_id#88, clicked#89, add_to_cart#90]
+:     :                                         +- Relation [user_id#82,ts#83,query#84,query_len#85,n_results#86,position#87,doc_id#88,clicked#89,add_to_cart#90,session_num#91,session_id#92,query_id#93,category#94,query_intent#95,bm25_score#96,popularity#97,rating#98,price_fit#99,freshness#100,default_score#101,true_relevance#102] csv
+:     +- ResolvedHint (strategy=broadcast)
+:        +- Project [query#158, query_id#159, category#160, query_intent#161]
+:           +- Relation [query#158,query_id#159,category#160,query_intent#161,is_zero_pool#162] csv
++- Project [doc_id#129, query#131, bm25_score#133, popularity#134, rating#135, price_fit#136, freshness#137, default_score#138, true_relevance#139]
+   +- Relation [doc_id#129,query_id#130,query#131,category#132,bm25_score#133,popularity#134,rating#135,price_fit#136,freshness#137,default_score#138,true_relevance#139] csv
+
+== Analyzed Logical Plan ==
+doc_id: string, query: string, user_id: string, ts: timestamp, query_len: int, n_results: int, position: int, clicked: int, add_to_cart: int, session_num: bigint, session_id: string, query_id: string, category: string, query_intent: string, bm25_score: double, popularity: double, rating: double, price_fit: double, freshness: double, default_score: double, true_relevance: double
+Project [doc_id#104, query#84, user_id#82, ts#83, query_len#85, n_results#86, position#87, clicked#89, add_to_cart#90, session_num#109L, session_id#111, query_id#159, category#160, query_intent#161, bm25_score#133, popularity#134, rating#135, price_fit#136, freshness#137, default_score#138, true_relevance#139]
++- Join LeftOuter, ((doc_id#104 = doc_id#129) AND (query#84 = query#131))
+   :- Project [query#84, user_id#82, ts#83, query_len#85, n_results#86, position#87, doc_id#104, clicked#89, add_to_cart#90, session_num#109L, session_id#111, query_id#159, category#160, query_intent#161]
+   :  +- Join LeftOuter, (query#84 = query#158)
+   :     :- Filter (position#87 > 0)
+   :     :  +- Project [user_id#82, ts#83, query#84, query_len#85, n_results#86, position#87, doc_id#104, clicked#89, add_to_cart#90, session_num#109L, session_id#111]
+   :     :     +- Project [user_id#82, ts#83, query#84, query_len#85, n_results#86, position#87, doc_id#104, clicked#89, add_to_cart#90, ts_epoch#105L, is_new_session#106, session_num#109L, concat(user_id#82, _s, lpad(cast(session_num#109L as string), 4, 0)) AS session_id#111]
+   :     :        +- Project [user_id#82, ts#83, query#84, query_len#85, n_results#86, position#87, doc_id#104, clicked#89, add_to_cart#90, ts_epoch#105L, is_new_session#106, session_num#109L]
+   :     :           +- Project [user_id#82, ts#83, query#84, query_len#85, n_results#86, position#87, doc_id#104, clicked#89, add_to_cart#90, ts_epoch#105L, is_new_session#106, session_num#109L, session_num#109L]
+   :     :              +- Window [sum(is_new_session#106) windowspecdefinition(user_id#82, ts_epoch#105L ASC NULLS FIRST, query#84 ASC NULLS FIRST, position#87 ASC NULLS FIRST, doc_id#104 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS session_num#109L], [user_id#82], [ts_epoch#105L ASC NULLS FIRST, query#84 ASC NULLS FIRST, position#87 ASC NULLS FIRST, doc_id#104 ASC NULLS FIRST]
+   :     :                 +- Project [user_id#82, ts#83, query#84, query_len#85, n_results#86, position#87, doc_id#104, clicked#89, add_to_cart#90, ts_epoch#105L, is_new_session#106]
+   :     :                    +- Project [user_id#82, ts#83, query#84, query_len#85, n_results#86, position#87, doc_id#104, clicked#89, add_to_cart#90, ts_epoch#105L, is_new_session#106]
+   :     :                       +- Project [user_id#82, ts#83, query#84, query_len#85, n_results#86, position#87, doc_id#104, clicked#89, add_to_cart#90, ts_epoch#105L, _we0#107L, _we1#108L, CASE WHEN (isnull(_we0#107L) OR ((ts_epoch#105L - _we1#108L) > cast(1800 as bigint))) THEN 1 ELSE 0 END AS is_new_session#106]
+   :     :                          +- Window [lag(ts_epoch#105L, -1, null) windowspecdefinition(user_id#82, ts_epoch#105L ASC NULLS FIRST, query#84 ASC NULLS FIRST, position#87 ASC NULLS FIRST, doc_id#104 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -1, -1)) AS _we0#107L, lag(ts_epoch#105L, -1, null) windowspecdefinition(user_id#82, ts_epoch#105L ASC NULLS FIRST, query#84 ASC NULLS FIRST, position#87 ASC NULLS FIRST, doc_id#104 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -1, -1)) AS _we1#108L], [user_id#82], [ts_epoch#105L ASC NULLS FIRST, query#84 ASC NULLS FIRST, position#87 ASC NULLS FIRST, doc_id#104 ASC NULLS FIRST]
+   :     :                             +- Project [user_id#82, ts#83, query#84, query_len#85, n_results#86, position#87, doc_id#104, clicked#89, add_to_cart#90, ts_epoch#105L]
+   :     :                                +- Project [user_id#82, ts#83, query#84, query_len#85, n_results#86, position#87, doc_id#104, clicked#89, add_to_cart#90, unix_timestamp(to_timestamp(ts#83, None, TimestampType, Some(Asia/Calcutta), true), yyyy-MM-dd HH:mm:ss, Some(Asia/Calcutta), true) AS ts_epoch#105L]
+   :     :                                   +- Project [user_id#82, ts#83, query#84, query_len#85, n_results#86, position#87, coalesce(doc_id#88, ) AS doc_id#104, clicked#89, add_to_cart#90]
+   :     :                                      +- Project [user_id#82, ts#83, query#84, query_len#85, n_results#86, position#87, doc_id#88, clicked#89, add_to_cart#90]
+   :     :                                         +- Relation [user_id#82,ts#83,query#84,query_len#85,n_results#86,position#87,doc_id#88,clicked#89,add_to_cart#90,session_num#91,session_id#92,query_id#93,category#94,query_intent#95,bm25_score#96,popularity#97,rating#98,price_fit#99,freshness#100,default_score#101,true_relevance#102] csv
+   :     +- ResolvedHint (strategy=broadcast)
+   :        +- Project [query#158, query_id#159, category#160, query_intent#161]
+   :           +- Relation [query#158,query_id#159,category#160,query_intent#161,is_zero_pool#162] csv
+   +- Project [doc_id#129, query#131, bm25_score#133, popularity#134, rating#135, price_fit#136, freshness#137, default_score#138, true_relevance#139]
+      +- Relation [doc_id#129,query_id#130,query#131,category#132,bm25_score#133,popularity#134,rating#135,price_fit#136,freshness#137,default_score#138,true_relevance#139] csv
+
+== Optimized Logical Plan ==
+Project [doc_id#104, query#84, user_id#82, ts#83, query_len#85, n_results#86, position#87, clicked#89, add_to_cart#90, session_num#109L, session_id#111, query_id#159, category#160, query_intent#161, bm25_score#133, popularity#134, rating#135, price_fit#136, freshness#137, default_score#138, true_relevance#139]
++- Join LeftOuter, ((doc_id#104 = doc_id#129) AND (query#84 = query#131))
+   :- Project [query#84, user_id#82, ts#83, query_len#85, n_results#86, position#87, doc_id#104, clicked#89, add_to_cart#90, session_num#109L, session_id#111, query_id#159, category#160, query_intent#161]
+   :  +- Join LeftOuter, (query#84 = query#158), rightHint=(strategy=broadcast)
+   :     :- Project [user_id#82, ts#83, query#84, query_len#85, n_results#86, position#87, doc_id#104, clicked#89, add_to_cart#90, session_num#109L, concat(user_id#82, _s, lpad(cast(session_num#109L as string), 4, 0)) AS session_id#111]
+   :     :  +- Filter (isnotnull(position#87) AND (position#87 > 0))
+   :     :     +- Window [sum(is_new_session#106) windowspecdefinition(user_id#82, ts_epoch#105L ASC NULLS FIRST, query#84 ASC NULLS FIRST, position#87 ASC NULLS FIRST, doc_id#104 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS session_num#109L], [user_id#82], [ts_epoch#105L ASC NULLS FIRST, query#84 ASC NULLS FIRST, position#87 ASC NULLS FIRST, doc_id#104 ASC NULLS FIRST]
+   :     :        +- Project [user_id#82, ts#83, query#84, query_len#85, n_results#86, position#87, doc_id#104, clicked#89, add_to_cart#90, ts_epoch#105L, CASE WHEN (isnull(_we0#107L) OR ((ts_epoch#105L - _we1#108L) > 1800)) THEN 1 ELSE 0 END AS is_new_session#106]
+   :     :           +- Window [lag(ts_epoch#105L, -1, null) windowspecdefinition(user_id#82, ts_epoch#105L ASC NULLS FIRST, query#84 ASC NULLS FIRST, position#87 ASC NULLS FIRST, doc_id#104 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -1, -1)) AS _we0#107L, lag(ts_epoch#105L, -1, null) windowspecdefinition(user_id#82, ts_epoch#105L ASC NULLS FIRST, query#84 ASC NULLS FIRST, position#87 ASC NULLS FIRST, doc_id#104 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -1, -1)) AS _we1#108L], [user_id#82], [ts_epoch#105L ASC NULLS FIRST, query#84 ASC NULLS FIRST, position#87 ASC NULLS FIRST, doc_id#104 ASC NULLS FIRST]
+   :     :              +- Project [user_id#82, ts#83, query#84, query_len#85, n_results#86, position#87, coalesce(doc_id#88, ) AS doc_id#104, clicked#89, add_to_cart#90, unix_timestamp(ts#83, yyyy-MM-dd HH:mm:ss, Some(Asia/Calcutta), true) AS ts_epoch#105L]
+   :     :                 +- Relation [user_id#82,ts#83,query#84,query_len#85,n_results#86,position#87,doc_id#88,clicked#89,add_to_cart#90,session_num#91,session_id#92,query_id#93,category#94,query_intent#95,bm25_score#96,popularity#97,rating#98,price_fit#99,freshness#100,default_score#101,true_relevance#102] csv
+   :     +- Project [query#158, query_id#159, category#160, query_intent#161]
+   :        +- Filter isnotnull(query#158)
+   :           +- Relation [query#158,query_id#159,category#160,query_intent#161,is_zero_pool#162] csv
+   +- Project [doc_id#129, query#131, bm25_score#133, popularity#134, rating#135, price_fit#136, freshness#137, default_score#138, true_relevance#139]
+      +- Filter (isnotnull(doc_id#129) AND isnotnull(query#131))
+         +- Relation [doc_id#129,query_id#130,query#131,category#132,bm25_score#133,popularity#134,rating#135,price_fit#136,freshness#137,default_score#138,true_relevance#139] csv
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- Project [doc_id#104, query#84, user_id#82, ts#83, query_len#85, n_results#86, position#87, clicked#89, add_to_cart#90, session_num#109L, session_id#111, query_id#159, category#160, query_intent#161, bm25_score#133, popularity#134, rating#135, price_fit#136, freshness#137, default_score#138, true_relevance#139]
+   +- BroadcastHashJoin [doc_id#104, query#84], [doc_id#129, query#131], LeftOuter, BuildRight, false, false
+      :- Project [query#84, user_id#82, ts#83, query_len#85, n_results#86, position#87, doc_id#104, clicked#89, add_to_cart#90, session_num#109L, session_id#111, query_id#159, category#160, query_intent#161]
+      :  +- BroadcastHashJoin [query#84], [query#158], LeftOuter, BuildRight, false, false
+      :     :- Project [user_id#82, ts#83, query#84, query_len#85, n_results#86, position#87, doc_id#104, clicked#89, add_to_cart#90, session_num#109L, concat(user_id#82, _s, lpad(cast(session_num#109L as string), 4, 0)) AS session_id#111]
+      :     :  +- Filter (isnotnull(position#87) AND (position#87 > 0))
+      :     :     +- Window [sum(is_new_session#106) windowspecdefinition(user_id#82, ts_epoch#105L ASC NULLS FIRST, query#84 ASC NULLS FIRST, position#87 ASC NULLS FIRST, doc_id#104 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS session_num#109L], [user_id#82], [ts_epoch#105L ASC NULLS FIRST, query#84 ASC NULLS FIRST, position#87 ASC NULLS FIRST, doc_id#104 ASC NULLS FIRST]
+      :     :        +- Project [user_id#82, ts#83, query#84, query_len#85, n_results#86, position#87, doc_id#104, clicked#89, add_to_cart#90, ts_epoch#105L, CASE WHEN (isnull(_we0#107L) OR ((ts_epoch#105L - _we1#108L) > 1800)) THEN 1 ELSE 0 END AS is_new_session#106]
+      :     :           +- Window [lag(ts_epoch#105L, -1, null) windowspecdefinition(user_id#82, ts_epoch#105L ASC NULLS FIRST, query#84 ASC NULLS FIRST, position#87 ASC NULLS FIRST, doc_id#104 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -1, -1)) AS _we0#107L, lag(ts_epoch#105L, -1, null) windowspecdefinition(user_id#82, ts_epoch#105L ASC NULLS FIRST, query#84 ASC NULLS FIRST, position#87 ASC NULLS FIRST, doc_id#104 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -1, -1)) AS _we1#108L], [user_id#82], [ts_epoch#105L ASC NULLS FIRST, query#84 ASC NULLS FIRST, position#87 ASC NULLS FIRST, doc_id#104 ASC NULLS FIRST]
+      :     :              +- Sort [user_id#82 ASC NULLS FIRST, ts_epoch#105L ASC NULLS FIRST, query#84 ASC NULLS FIRST, position#87 ASC NULLS FIRST, doc_id#104 ASC NULLS FIRST], false, 0
+      :     :                 +- Exchange hashpartitioning(user_id#82, 8), ENSURE_REQUIREMENTS, [plan_id=231]
+      :     :                    +- Project [user_id#82, ts#83, query#84, query_len#85, n_results#86, position#87, coalesce(doc_id#88, ) AS doc_id#104, clicked#89, add_to_cart#90, unix_timestamp(ts#83, yyyy-MM-dd HH:mm:ss, Some(Asia/Calcutta), true) AS ts_epoch#105L]
+      :     :                       +- FileScan csv [user_id#82,ts#83,query#84,query_len#85,n_results#86,position#87,doc_id#88,clicked#89,add_to_cart#90] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/C:/Users/ishit/OneDrive/Documents/searchrank/data/cleaned_sessio..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<user_id:string,ts:timestamp,query:string,query_len:int,n_results:int,position:int,doc_id:s...
+      :     +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=239]
+      :        +- Filter isnotnull(query#158)
+      :           +- FileScan csv [query#158,query_id#159,category#160,query_intent#161] Batched: false, DataFilters: [isnotnull(query#158)], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/C:/Users/ishit/OneDrive/Documents/searchrank/data/query_metadata..., PartitionFilters: [], PushedFilters: [IsNotNull(query)], ReadSchema: struct<query:string,query_id:string,category:string,query_intent:string>
+      +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false], input[1, string, false]),false), [plan_id=243]
+         +- Filter (isnotnull(doc_id#129) AND isnotnull(query#131))
+            +- FileScan csv [doc_id#129,query#131,bm25_score#133,popularity#134,rating#135,price_fit#136,freshness#137,default_score#138,true_relevance#139] Batched: false, DataFilters: [isnotnull(doc_id#129), isnotnull(query#131)], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/C:/Users/ishit/OneDrive/Documents/searchrank/data/doc_catalog.csv], PartitionFilters: [], PushedFilters: [IsNotNull(doc_id), IsNotNull(query)], ReadSchema: struct<doc_id:string,query:string,bm25_score:double,popularity:double,rating:double,price_fit:dou...

@@ -1,0 +1,23 @@
+                 Generalized Linear Model Regression Results                  
+==============================================================================
+Dep. Variable:                clicked   No. Observations:               199210
+Model:                            GLM   Df Residuals:                   199202
+Model Family:                Binomial   Df Model:                            7
+Link Function:                  Logit   Scale:                          1.0000
+Method:                          IRLS   Log-Likelihood:                -97235.
+Date:                Wed, 02 Dec 2026   Deviance:                   1.9447e+05
+Time:                        21:13:57   Pearson chi2:                 2.01e+05
+No. Iterations:                     5   Pseudo R-squ. (CS):            0.08134
+Covariance Type:            nonrobust                                         
+==================================================================================================
+                                     coef    std err          z      P>|z|      [0.025      0.975]
+--------------------------------------------------------------------------------------------------
+Intercept                          1.0631      0.080     13.228      0.000       0.906       1.221
+C(category)[T.books]               0.0430      0.019      2.248      0.025       0.006       0.080
+C(category)[T.electronics]         0.0684      0.018      3.833      0.000       0.033       0.103
+C(category)[T.home]                0.0396      0.019      2.075      0.038       0.002       0.077
+C(category)[T.sports]              0.0445      0.019      2.394      0.017       0.008       0.081
+np.log(position + 1)              -1.3210      0.048    -27.474      0.000      -1.415      -1.227
+query_len                         -0.0675      0.030     -2.272      0.023      -0.126      -0.009
+np.log(position + 1):query_len     0.0033      0.018      0.188      0.851      -0.031       0.038
+==================================================================================================

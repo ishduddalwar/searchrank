@@ -1,0 +1,44 @@
+{
+  "unit1": {
+    "valid_impressions": 200000,
+    "bad_lines_skipped": 1072,
+    "sessions": 7656,
+    "overall_ctr": 0.222,
+    "zero_result_rate": 0.004
+  },
+  "unit2": {
+    "glm_log_pos_coef": -1.321,
+    "durbin_watson": 0.8954,
+    "breusch_pagan_lm_pval": 0.0708,
+    "arima_aic": -50.9,
+    "sklearn_roc_auc": 0.6438
+  },
+  "unit3": {
+    "mean_ndcg_10": 0.8705,
+    "numpy_vs_guvectorize_max_diff": 8.881784197001252e-16,
+    "layout_timing_s": {
+      "c_row_sum_s": 0.007,
+      "f_row_sum_s": 0.0041,
+      "c_col_sum_s": 0.0048,
+      "f_col_sum_s": 0.0062
+    }
+  },
+  "unit4": {
+    "memmap_records": 3000000,
+    "em_scaled_mae": 0.0203,
+    "em_norm_mae": 0.0221
+  },
+  "unit5": {
+    "spark_window_time_s": 12.115,
+    "spark_rdd_time_s": 47.15,
+    "spark_window_equals_rdd": true,
+    "spark_equals_pandas": true,
+    "spark_mismatches": 0,
+    "ndcg10_comparison": {
+      "Default": 0.8705,
+      "Sklearn": 0.9754,
+      "RankNet": 0.9705,
+      "ListNet": 0.9777
+    }
+  }
+}
